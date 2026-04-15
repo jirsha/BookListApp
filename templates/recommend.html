@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Books I Recommend</h2>
+<ul>
+ <!-- Flask route passed a books collection ( see recommend_books() )  - loops thru each book object and displays this list item-->
+  {% for book in books %}
+  <li>{{ book.title }} by {{ book.author }}</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

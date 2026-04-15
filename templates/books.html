@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Books</h2>
+
+<table border="1" id="booksTable">
+  <tr>
+    <th>Title</th><th>Author</th><th>Year</th><th>Pages</th><th>Recommend</th><th>Actions</th>
+  </tr>
+ 
+ 
+ <!-- Flask route passed a books collection ( see show_books() )  - loops thru each book object and displays this -->
+ 
+  {% for book in books %}
+  <tr>
+    <td>{{ book.title }}</td>
+    <td>{{ book.author }}</td>
+    <td>{{ book.year }}</td>
+    <td>{{ book.pages }}</td>
+    <td>{{ 'Yes' if book.recommend else 'No' }}</td>
+    <td>                                    <!-- link to routes update_book() and delete_book() -->
+      <a href="{{ url_for('update_book', id=book.id) }}">Edit</a> |
+      <a href="{{ url_for('delete_book', id=book.id) }}" class="delete-link">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+
+
+</table>
+{% endblock %}
